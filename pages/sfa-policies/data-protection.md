@@ -8,13 +8,13 @@ hide_hero: True
 
 # Data Protection Policy & Procedure
 
-This document defines the DSI HPC cluster's policies and procedures for protecting data at rest, in transit, and in use, and for ensuring the integrity of backups. It applies to all data stored on or transmitted through cluster systems and to the DSI Techstaff team responsible for managing cluster storage and infrastructure.
+This document defines the DSI HPC cluster's policies and procedures for protecting data at rest, in transit, and in use, and for ensuring data integrity. It applies to all data stored on or transmitted through cluster systems and to the DSI Techstaff team responsible for managing cluster storage and infrastructure.
 
 ## Context
 
 The DSI cluster is an open research computing environment. General-purpose cluster systems are **not authorized for [restricted research data](/policies/general/#restricted-research-data)**. The data protection controls described here are appropriate for the non-restricted research data that the cluster is designed to handle.
 
-The cluster provides shared storage across three tiers (`/home`, `/project`, and `/scratch`). For storage tier details, quotas, and backup status, see the [Shared Storage Overview](/using-the-cluster/storage-overview/) and [Storage Allocation Policy](/policies/general/#storage-allocation-policy).
+The cluster provides shared storage across three tiers (`/home`, `/project`, and `/scratch`). For storage tier details and quotas, see the [Shared Storage Overview](/using-the-cluster/storage-overview/) and [Storage Allocation Policy](/policies/general/#storage-allocation-policy).
 
 ---
 
@@ -26,8 +26,8 @@ All data on the DSI cluster is classified as **non-restricted research data**. T
 
 Within the non-restricted category, data falls into two handling classes based on storage tier:
 
-- **Persistent research data** (`/home`, `/project`) -- backed up, subject to quotas, retained until user or group removal or explicit deletion.
-- **Transient computational data** (`/scratch`) -- not backed up, subject to 60-day purge, intended for temporary job I/O only.
+- **Persistent research data** (`/project`) -- subject to quotas, retained until user or group removal or explicit deletion. Home directories (`/home`) are limited to SSH keys and personal configuration files.
+- **Transient computational data** (`/scratch`) -- subject to 60-day purge, intended for temporary job I/O only.
 
 For full details, see the [Shared Storage Overview](/using-the-cluster/storage-overview/).
 
@@ -56,13 +56,6 @@ Data being actively processed on compute nodes is protected through:
 - **No Docker** -- [Docker is not available](/faq/faq/#can-i-use-a-containerized-workflow-such-as-docker) due to the privilege escalation risks it presents.
 - **No restricted data in memory** -- because [restricted data is prohibited](/policies/general/#restricted-research-data) on the cluster, there is no requirement for specialized in-memory encryption (e.g., SGX, SEV). Standard process isolation is sufficient.
 
-### Backup and Recovery (PR.DS-11)
-
-Backups protect persistent research data against accidental deletion, corruption, and storage system failure. For details on which tiers are backed up, see the [Shared Storage Overview](/using-the-cluster/storage-overview/).
-
-- **Backup storage** -- backup copies are stored on separate storage systems from the primary data to protect against single points of failure.
-- **Backup integrity** -- DSI Techstaff shall periodically verify that backup jobs complete successfully and that backed-up data can be restored.
-
 ### Data Integrity (PR.DS-10)
 
 The integrity of data on the cluster shall be maintained through:
@@ -75,15 +68,6 @@ The integrity of data on the cluster shall be maintained through:
 ---
 
 ## Procedures
-
-### Quarterly Backup Verification
-
-| Item | Detail |
-|:-----|:-------|
-| **What** | Verify that backups for `/home` and `/project` are completing successfully and that data can be restored |
-| **Who** | DSI Techstaff |
-| **When** | Quarterly, aligned with the start of each academic quarter |
-| **How** | 1. Review backup job logs for `/home` and `/project` to confirm successful completion over the past quarter. Investigate and resolve any failures. 2. Select a small sample of files from each tier (at least one file from `/home` and one from `/project`). 3. Restore the selected files to a temporary location. 4. Verify the restored files match the originals (compare checksums). 5. Delete the temporary restored copies. 6. Document the verification results in the review log below. |
 
 ### Annual Access Control Review
 
@@ -119,8 +103,7 @@ If DSI Techstaff discovers or is notified that restricted data has been placed o
 2. Work with the user to identify the scope of the restricted data (which files, which storage tier, how long it has been present).
 3. Coordinate with UChicago IT Security and the relevant compliance office (e.g., HIPAA Privacy Office, Export Control) as required.
 4. Remove or securely delete the restricted data from cluster systems once approved by the compliance office.
-5. If the data was on a backed-up tier, coordinate removal of the data from backup systems.
-6. Document the incident and any corrective actions.
+5. Document the incident and any corrective actions.
 
 ### Review Log
 
@@ -137,4 +120,3 @@ If DSI Techstaff discovers or is notified that restricted data has been placed o
 | PR.DS-01.01 | The confidentiality, integrity, and availability of data-at-rest are protected | Data at rest is protected by POSIX access controls, physical security of the data center, and filesystem integrity features. Full-disk encryption is not used, consistent with the non-restricted data classification. Restricted data is prohibited on the cluster. |
 | PR.DS-02.01 | The confidentiality, integrity, and availability of data-in-transit are protected | All external access uses SSH, providing encryption in transit. Internal transfers are protected by network isolation (non-routable internal network). Users are directed to use encrypted transfer methods for external data movement. |
 | PR.DS-10.01 | The confidentiality, integrity, and availability of data-in-use are protected | SLURM resource isolation, Linux process isolation, and the prohibition of Docker containers protect data in use. No restricted data is processed on the cluster, so standard isolation controls are sufficient. |
-| PR.DS-11.01 | Backups of data are created, protected, maintained, and tested sufficient to allow data recovery | `/home` and `/project` tiers are backed up regularly to separate storage. Quarterly backup verification procedure tests restore capability. `/scratch` is explicitly excluded from backup with user notification. |

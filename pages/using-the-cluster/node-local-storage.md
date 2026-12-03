@@ -19,7 +19,7 @@ Some GPU and CPU nodes ship with fast NVMe or SSD devices that live physically o
 2. **Run locally:** Point your application at the node-local path to take advantage of high I/O throughput.
 3. **Save results back to `/net`:** Before the job exits, copy every file you want to keep back to a durable filesystem.
 
-> **Warning:** `/local/scratch` is automatically deleted when the job completes or the node is reallocated. There are no backups or grace periods.
+> **Warning:** `/local/scratch` is automatically deleted when the job completes or the node is reallocated. There are no grace periods; copy results off the node before your job ends.
 
 ## Requesting the `local` GRES
 

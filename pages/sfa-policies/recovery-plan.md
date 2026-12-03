@@ -8,7 +8,7 @@ hide_hero: True
 
 # Recovery Plan
 
-This document establishes the policy and procedures for recovering the DSI HPC cluster from security incidents, hardware failures, and other disruptions. It covers recovery execution, prioritization, backup restoration, service verification, communication, and closure. This plan is activated when normal incident response has contained a threat and the focus shifts to restoring operations.
+This document establishes the policy and procedures for recovering the DSI HPC cluster from security incidents, hardware failures, and other disruptions. It covers recovery execution, prioritization, service verification, communication, and closure. This plan is activated when normal incident response has contained a threat and the focus shifts to restoring operations.
 
 ## Policy
 
@@ -24,14 +24,10 @@ Recovery actions shall be prioritized based on the impact to research operations
 2. **Login nodes** -- restoring user access to the cluster
 3. **Shared storage** (`/home`, `/project`) -- restoring access to user data and research data
 4. **Compute nodes** -- restoring compute capacity
-5. **Scratch storage** (`/scratch`) -- restoring temporary workspace (not backed up; users are informed that scratch data may be lost)
+5. **Scratch storage** (`/scratch`) -- restoring temporary workspace (users are informed that scratch data may be lost)
 6. **Monitoring and ancillary services** -- restoring observability and supporting tools
 
 The recovery coordinator may adjust priorities based on the specific circumstances of the incident.
-
-### Backup Integrity Verification (RC.RP-03)
-
-Before restoring data from backups, Techstaff shall verify backup integrity to ensure that restored data is complete, uncorrupted, and free of any artifacts from the incident. No backup restoration shall proceed without an integrity check.
 
 ### Restoring Operational Norms (RC.RP-04)
 
@@ -63,9 +59,7 @@ Business hours are Monday through Friday, 9:00 AM -- 5:00 PM Central Time, exclu
 
 ### Recovery Point Objective (RPO)
 
-The DSI cluster is not designed for long-term data storage. Cluster storage is intended for ephemeral data used in active experiments and research workflows. Users should not rely on the cluster as their sole copy of any data.
-
-For details on what data is backed up and how often, see the [Shared Storage](/using-the-cluster/shared-storage/) documentation and the [Storage Allocation Policy](/policies/general/#storage-allocation-policy).
+The DSI cluster is not designed for long-term data storage. Cluster storage is intended for ephemeral data used in active experiments and research workflows. Users are responsible for keeping their own copies of important data and should not rely on the cluster as their sole copy of any data. See the [Shared Storage Overview](/using-the-cluster/storage-overview/) and the [Storage Allocation Policy](/policies/general/#storage-allocation-policy) for details.
 
 ---
 
@@ -88,33 +82,6 @@ For details on what data is backed up and how often, see the [Shared Storage](/u
 | **Who** | DSI Techstaff |
 | **When** | When a node must be restored to a known-good state |
 | **How** | 1. Remove the node from SLURM scheduling (`scontrol update NodeName=<node> State=DRAIN Reason="rebuild"`). 2. Reimage the node using the standard OS image from configuration management. 3. Apply current patches and configuration. 4. Verify hardware health (memory, disk, GPU if applicable). 5. Verify network connectivity and storage mounts. 6. Run a test SLURM job to confirm job execution. 7. Return the node to production (`scontrol update NodeName=<node> State=RESUME`). 8. Document the rebuild in the recovery log. |
-
-### SLURM Database Backup and Restore
-
-| Item | Detail |
-|:-----|:-------|
-| **What** | Back up and restore the SLURM accounting database |
-| **Who** | DSI Techstaff |
-| **When** | Backups: daily (automated). Restore: when the SLURM database is corrupted or lost. |
-| **How** | **Backup:** The SLURM accounting database is backed up daily using `sacctmgr dump` or equivalent database dump. Backups are stored on backed-up storage separate from the SLURM controller. **Restore:** 1. Stop SLURM controller services. 2. Identify the most recent clean backup (pre-incident if incident-related). 3. Verify backup integrity (file completeness, checksums). 4. Restore the database from the backup. 5. Restart SLURM controller services. 6. Verify SLURM scheduling and accounting are functioning correctly. 7. Document any data gap between the backup point and the incident. |
-
-### User Data Restoration
-
-| Item | Detail |
-|:-----|:-------|
-| **What** | Restore user data from backups for `/home` or `/project` |
-| **Who** | DSI Techstaff |
-| **When** | When user data has been lost, corrupted, or must be restored to a pre-incident state |
-| **How** | 1. Identify the scope of data to restore (specific users, directories, or full volume). 2. Identify the appropriate backup snapshot (most recent clean backup before the incident). 3. Verify backup integrity before restoration (checksums, test extraction of sample files). 4. For targeted restores, restore to a temporary location first and verify contents before overwriting. 5. For full volume restores, coordinate with affected users to minimize data conflicts. 6. Restore data and verify file permissions and ownership are correct. 7. Notify affected users when restoration is complete. 8. Document what was restored, from which backup, and any data gaps. |
-
-### Backup Integrity Verification
-
-| Item | Detail |
-|:-----|:-------|
-| **What** | Verify that a backup is suitable for restoration |
-| **Who** | DSI Techstaff |
-| **When** | Before any restoration from backup |
-| **How** | 1. Confirm the backup timestamp and scope. 2. Verify file/volume checksums match expected values. 3. Test-extract a sample of files to confirm readability and data integrity. 4. For incident-related restores, confirm the backup predates the incident (i.e., is not contaminated). 5. Document the verification result. Proceed with restoration only if verification passes. |
 
 ### Post-Recovery Service Verification
 
@@ -150,7 +117,7 @@ The following roles are responsible for recovery communication:
 | Role | Responsibility |
 |:-----|:---------------|
 | **Techstaff Lead** | Primary recovery coordinator. Directs recovery activities, approves all external communications, and serves as the single point of contact for the faculty committee. |
-| **On-duty Techstaff Member** | Backup recovery coordinator if the Techstaff lead is unavailable. Executes recovery procedures and drafts status updates. |
+| **On-duty Techstaff Member** | Deputy recovery coordinator if the Techstaff lead is unavailable. Executes recovery procedures and drafts status updates. |
 | **Faculty Committee Chair** | Notified of all significant incidents. Approves communications to DSI leadership and external stakeholders when required. |
 
 If the Techstaff lead is unavailable, the on-duty Techstaff member assumes recovery coordination and notifies the faculty committee chair.
@@ -214,7 +181,6 @@ The following templates are used to ensure consistent, timely communication duri
 |:-----------|:-------------|:--------------|
 | RC.RP-01.01 | The recovery portion of the incident response plan is executed once initiated from the incident response process | Recovery plan is activated upon incident containment. Recovery coordinator manages execution per documented procedures. |
 | RC.RP-02.01 | Recovery actions are selected, scoped, and prioritized considering the categorization of the incident | Recovery actions are prioritized by system criticality (SLURM controller, login nodes, storage, compute, monitoring). Recovery coordinator may adjust priorities based on incident specifics. |
-| RC.RP-03.01 | The integrity of backups and other restoration assets is verified before using them for restoration | Backup integrity verification is required before any restoration. Procedure includes checksum verification, test extraction, and confirmation that backups predate the incident. |
 | RC.RP-04.01 | Critical missions and business functions, and cybersecurity risk management, are considered to establish post-incident operational norms | Post-recovery verification confirms security controls, access policies, SLURM configurations, and monitoring are restored to documented baseline before reopening the cluster. |
 | RC.RP-05.01 | The integrity of restored assets is verified, stakeholders are informed, and normal operations are confirmed | Restored systems undergo verification (SSH, SLURM scheduling, storage mounts, monitoring, test jobs) before returning to production. Users are notified when services are restored. |
 | RC.RP-06.01 | The end of incident recovery is declared based on criteria, and incident-related documentation is completed | Recovery closure includes a formal report with timeline, actions taken, data loss summary, RTO/RPO performance, lessons learned, and recommendations. Reviewed by Techstaff lead and archived. |

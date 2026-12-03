@@ -40,13 +40,13 @@ General-purpose DSI systems should not be used to store, process, transmit, or a
 
 #### Data Integrity and Retention
 
-The DSI prioritizes robust filesystems and archival storage with performance and reliability. Backup services are limited. The purpose of the DSI Cluster is _not_ for long-term data storage and the expectation should be that data should be moved off of the cluster once a research project is complete. The exception to this is when storage is purchased, in which case, the storage will fall under the purchase policy guidelines.
+The DSI prioritizes robust filesystems and archival storage with performance and reliability. The purpose of the DSI Cluster is _not_ for long-term data storage and the expectation should be that data should be moved off of the cluster once a research project is complete. Users are responsible for keeping their own copies of important data. The exception to this is when storage is purchased, in which case, the storage will fall under the purchase policy guidelines.
 
 #### Storage Allocation Policy
 
 The cluster provides different storage quotas for each storage tier:
 
-* **Home Directories**: Each user receives **50GB** of storage in their home directory (`/home/<cnetid>`). This quota is inflexible and cannot be increased.
+* **Home Directories**: Each user receives **50GB** of storage in their home directory (`/home/<cnetid>`). Home directories are intended only for SSH keys and personal configuration files, not for data or code. This quota is inflexible and cannot be increased.
 
 * **Project Directories**: The default allocation for project directories (`/project/<group>`) is **500GB**. Principal Investigators may request a different initial allocation when the project is created based on their research needs.
   * Maximum allocation without investment: **10TB per project**

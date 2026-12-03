@@ -152,7 +152,7 @@ This section contains draft policies and procedures developed to support the Uni
   </a>
   <a href="/sfa-policies/data-protection/" class="tile">
     <h4>Data Protection Policy and Procedure</h4>
-    <p>Data classification, encryption, backup, and handling requirements.</p>
+    <p>Data classification, encryption, and handling requirements.</p>
   </a>
   <a href="/sfa-policies/monitoring-detection/" class="tile">
     <h4>Monitoring and Detection Policy and Procedure</h4>

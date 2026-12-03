@@ -59,7 +59,7 @@ All inter-node communication runs over the [internal network](/faq/cluster-infor
 
 ### Zone 4: Data Storage Zone
 
-The Data Storage Zone provides shared storage across three tiers (`/home`, `/project`, and `/scratch`). For storage tier details, quotas, and backup status, see the [Shared Storage Overview](/using-the-cluster/storage-overview/) and [Storage Allocation Policy](/policies/general/#storage-allocation-policy).
+The Data Storage Zone provides shared storage across three tiers (`/home`, `/project`, and `/scratch`). For storage tier details, and quotas, see the [Shared Storage Overview](/using-the-cluster/storage-overview/) and [Storage Allocation Policy](/policies/general/#storage-allocation-policy).
 
 Storage servers are connected to compute and login nodes over the [internal network](/faq/cluster-information/#cluster-networking-and-topology). Storage is not directly accessible from outside the cluster.
 

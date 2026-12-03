@@ -38,7 +38,7 @@ DSI Techstaff shall verify that environmental conditions appear normal during ro
 
 The cluster shall employ resilience mechanisms to minimize the impact of hardware failures and service disruptions:
 
-- **Redundant storage** -- The `/home` and `/project` storage tiers are [backed up](/using-the-cluster/storage-overview/). Storage systems use redundant configurations (e.g., RAID) to tolerate disk failures without data loss.
+- **Redundant storage** -- [Storage systems](/using-the-cluster/storage-overview/) use redundant configurations (e.g., RAID) to tolerate disk failures without data loss.
 - **SLURM job resilience** -- SLURM is configured to requeue jobs affected by node failures when possible, minimizing lost compute time for users.
 - **Node failover** -- The loss of individual compute nodes does not affect the overall cluster. SLURM automatically removes failed nodes from the scheduling pool and redistributes workloads to healthy nodes.
 - **Login node redundancy** -- [Three login nodes](/faq/cluster-information/#cluster-networking-and-topology) provide redundant user access points. The loss of one login node does not prevent cluster access.
@@ -84,14 +84,14 @@ DSI Techstaff shall monitor cluster resource utilization and plan capacity to me
 | **When** | During routine data center visits (at least quarterly) |
 | **How** | During physical visits to the data center, Techstaff performs a visual check of power systems (UPS indicators), cooling systems (temperature readings), and general physical conditions. Any anomalies (unusual temperatures, warning lights, physical damage) are reported to Hinds data center management. Observations are noted in the Techstaff operational log. |
 
-### Storage Health and Backup Verification
+### Storage Health Review
 
 | Item | Detail |
 |:-----|:-------|
-| **What** | Verify storage system health and backup integrity |
+| **What** | Verify storage system health |
 | **Who** | DSI Techstaff |
-| **When** | Monthly for health checks; quarterly for backup verification |
-| **How** | Techstaff reviews storage system health indicators (disk status, RAID health, capacity utilization). Quarterly, Techstaff performs a test restoration of a sample file from `/home` and `/project` backups to verify backup integrity. Results are recorded. |
+| **When** | Monthly |
+| **How** | Techstaff reviews storage system health indicators (disk status, RAID health, capacity utilization). Results are recorded. |
 
 ### SLURM Resilience Verification
 
@@ -163,7 +163,7 @@ The DSI HPC cluster is designed for **ephemeral data storage and computational e
 
 DSI Techstaff strives to restore cluster services as quickly as possible following any disruption. SLURM provides built-in resilience features — including job requeue capabilities, automatic draining of failed nodes, and workload redistribution across healthy nodes — that help minimize the impact of hardware failures on running jobs. Multiple login nodes provide redundant user access points so that no single node failure prevents cluster access.
 
-For recovery procedures and backup details, see the [Recovery Plan](/sfa-policies/recovery-plan/).
+For recovery procedures, see the [Recovery Plan](/sfa-policies/recovery-plan/).
 
 ### Review Log
 
@@ -180,5 +180,5 @@ For recovery procedures and backup details, see the [Recovery Plan](/sfa-policie
 |:-----------|:-------------|:--------------|
 | PR.IR-01.01 | Networks and environments are protected from unauthorized logical access and usage | Perimeter firewall managed by UChicago central IT restricts inbound access to SSH on login nodes. Network segmentation isolates compute, management, and storage zones. Compute nodes are not directly accessible externally. Annual firewall and segmentation reviews are conducted. |
 | PR.IR-02.01 | The organization's technology assets are protected from environmental threats | Cluster resides in the Hinds data center (UChicago-managed) with UPS power, climate-controlled cooling, fire suppression, and card-access physical security. All physical infrastructure is managed by the Hinds data center operations team. Techstaff verifies environmental conditions during routine data center visits. |
-| PR.IR-03.01 | Mechanisms are implemented to achieve resilience requirements in normal and adverse situations | Redundant storage with backups, SLURM job requeue on node failure, automatic node draining, three redundant login nodes, and documented service recovery procedures provide resilience across the cluster. |
+| PR.IR-03.01 | Mechanisms are implemented to achieve resilience requirements in normal and adverse situations | Redundant storage, SLURM job requeue on node failure, automatic node draining, three redundant login nodes, and documented service recovery procedures provide resilience across the cluster. |
 | PR.IR-04.01 | Adequate resource capacity to ensure availability is maintained | Continuous monitoring of CPU/GPU utilization, memory, storage capacity, and SLURM queue metrics. Automated alerting at capacity thresholds. Annual capacity planning review with faculty committee to inform procurement decisions. |

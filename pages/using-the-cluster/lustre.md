@@ -28,7 +28,7 @@ The new filesystem uses one consistent naming scheme:
 
 The two old scratch filesystems merge into the single `/net/spaces/scratch`: directories from `/net/scratch` keep their names, and directories from `/net/scratch2` gain a `-scratch2` suffix so nothing collides.
 
-Scratch on Lustre keeps the same rules as before: it is **not backed up**, and files unused for 60 days are purged. See the [Shared Storage Overview]({{ '/using-the-cluster/storage-overview/' | relative_url }}) for how the tiers fit together.
+Scratch on Lustre keeps the same rules as before: files unused for 60 days are purged, so move anything important to `/project` or off the cluster. See the [Shared Storage Overview]({{ '/using-the-cluster/storage-overview/' | relative_url }}) for how the tiers fit together.
 
 ## Quotas
 
