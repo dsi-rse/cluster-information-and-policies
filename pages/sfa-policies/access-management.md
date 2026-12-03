@@ -80,7 +80,7 @@ All access to the DSI Cluster is mediated through University of Chicago CNetID c
 1. SSH authorized_keys files are owned by the user and writable only by the user (`chmod 600`).
 2. DSI Techstaff does not store, access, or transmit private keys.
 3. If a user suspects their private key has been compromised, they must notify DSI Techstaff immediately. Techstaff will remove the compromised public key and require a new key to be submitted.
-4. Automated service credentials (e.g., for monitoring or backup) are managed by Techstaff using dedicated service accounts with restricted permissions.
+4. Automated service credentials (e.g., for monitoring) are managed by Techstaff using dedicated service accounts with restricted permissions.
 
 ### Access Permissions and Least Privilege
 

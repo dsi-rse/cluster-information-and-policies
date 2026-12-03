@@ -19,7 +19,7 @@ All individuals granted access to the DSI HPC cluster shall complete security aw
 - **Information security policies** -- acceptable use, data handling, and access control expectations for the cluster
 - **Access controls** -- proper use of SSH keys, CNetID credentials, multi-factor authentication, and the principle of least privilege
 - **Incident response** -- how to recognize and report suspected security incidents (e.g., unauthorized access, compromised credentials, suspicious activity)
-- **Data protection** -- responsibilities for protecting research data, understanding the difference between backed-up storage (`/home`, `/project`) and non-backed-up storage (`/scratch`), and handling sensitive data appropriately
+- **Data protection** -- responsibilities for protecting research data, understanding the purpose of each storage tier (`/home` for SSH keys and configuration only, `/project` for research data, `/scratch` for temporary job data), and handling sensitive data appropriately
 
 Training shall be role-based: all users receive general security awareness training, while personnel with elevated privileges receive additional specialized training (see below). Training is required at onboarding and on an ongoing basis thereafter. Training completion records shall be maintained.
 

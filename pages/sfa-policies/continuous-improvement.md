@@ -18,7 +18,7 @@ Findings and recommendations from security evaluations -- including NIST CSF Sel
 
 ### Improvements from Security Tests and Exercises (ID.IM-02)
 
-Findings from security tests, exercises, and drills (e.g., vulnerability scans, backup restoration tests, incident response tabletop exercises) shall be documented and used to improve security controls and procedures. Test results that reveal weaknesses or gaps shall be treated as improvement items and tracked through the same process as evaluation findings.
+Findings from security tests, exercises, and drills (e.g., vulnerability scans, incident response tabletop exercises) shall be documented and used to improve security controls and procedures. Test results that reveal weaknesses or gaps shall be treated as improvement items and tracked through the same process as evaluation findings.
 
 ### Improvements from Operational Processes (ID.IM-03)
 
@@ -48,7 +48,7 @@ The incident response plan and related recovery procedures shall be reviewed and
 | **What** | Capture and act on findings from security tests and exercises |
 | **Who** | DSI Techstaff |
 | **When** | Within 14 days of completing a test or exercise |
-| **How** | 1. Conduct an after-action review of the test or exercise. 2. Document findings: what worked well, what did not, and what needs improvement. 3. Create improvement items for identified gaps or weaknesses. 4. Add items to the improvement log with owner and target date. 5. For critical findings (e.g., backup restoration failure), initiate remediation immediately. |
+| **How** | 1. Conduct an after-action review of the test or exercise. 2. Document findings: what worked well, what did not, and what needs improvement. 3. Create improvement items for identified gaps or weaknesses. 4. Add items to the improvement log with owner and target date. 5. For critical findings (e.g., a failed security control test), initiate remediation immediately. |
 
 ### Operational Improvement Capture
 
@@ -100,6 +100,6 @@ The improvement log tracks all identified improvement items. Items are added as 
 | Control ID | Control Name | How Addressed |
 |:-----------|:-------------|:--------------|
 | ID.IM-01.01 | Improvements are identified from evaluations of the organization's cybersecurity posture | Findings from SFA assessments and other evaluations are documented as improvement items, assigned owners and target dates, and tracked to completion in the improvement log. Annual review ensures items are progressing. |
-| ID.IM-02.01 | Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties | Findings from vulnerability scans, backup tests, tabletop exercises, and other security tests are captured through after-action reviews and tracked as improvement items. Critical findings trigger immediate remediation. |
+| ID.IM-02.01 | Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties | Findings from vulnerability scans, tabletop exercises, and other security tests are captured through after-action reviews and tracked as improvement items. Critical findings trigger immediate remediation. |
 | ID.IM-03.01 | Improvements are identified from execution of operational processes | Techstaff members identify operational improvements during routine work. Improvements are proposed at team meetings, added to the improvement log, and tracked. Small improvements may be implemented directly. |
 | ID.IM-04.01 | Incident response plans and other cybersecurity plans that affect operations are established, communicated, maintained, and improved | The incident response plan is reviewed annually and after significant incidents. Lessons learned from incidents and exercises are incorporated. Changes are communicated to the team. Reviews are documented in the review log. |

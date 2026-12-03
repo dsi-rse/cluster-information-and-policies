@@ -79,8 +79,6 @@ Items are organized by category. Each category notes the relevant NIST CSF 2.0 f
 <h3 class="category-header">5. Data Protection</h3>
 <p class="controls-note">Supports: PR.DS (Data Security), PR.DS-01, PR.DS-02, PR.DS-10, PR.DS-11</p>
 
-- [ ] **5.1** Document the current backup system configuration (frequency, retention, what's covered)
-- [ ] **5.2** Schedule and document quarterly backup restoration tests
 - [ ] **5.3** Create a data classification guide for users (what data can/cannot go on the cluster)
 - [ ] **5.4** Document encryption status for all storage tiers (at-rest and in-transit)
 
@@ -125,8 +123,6 @@ Items are organized by category. Each category notes the relevant NIST CSF 2.0 f
 
 - [x] **10.1** Define RTO (Recovery Time Objective) and RPO (Recovery Point Objective) for each system component
 - [x] **10.2** Document the node rebuild procedure (bare metal to production)
-- [x] **10.3** Document SLURM database backup and restore procedure
-- [ ] **10.4** Test and document user data restoration procedures
 - [x] **10.5** Create recovery communication templates
 - [x] **10.6** Designate a recovery communication team
 
@@ -153,9 +149,9 @@ SFA policy documents should not be the source of truth for operational details. 
 - [x] **13.1** Cluster resource specs (node count, GPUs, storage) — SFA docs link to [Cluster Information](/faq/cluster-information/) (affects: access-management, network-architecture, incident-response)
 - [x] **13.2** Internal network description (speeds, non-routable) — SFA docs link to [Cluster Information](/faq/cluster-information/) (affects: infrastructure-resilience, data-protection, network-architecture)
 - [x] **13.3** Hinds data center / physical infrastructure — [Cluster Information](/faq/cluster-information/#space-availability-and-server-room) is authoritative source; SFA docs link there (affects: infrastructure-resilience, access-management, data-protection, network-architecture, monitoring-detection)
-- [x] **13.4** Storage tier table (Home/Project/Scratch with quotas, backup, purpose) — SFA docs link to [Shared Storage Overview](/using-the-cluster/storage-overview/) and [Storage Allocation Policy](/policies/general/#storage-allocation-policy) (affects: data-protection, network-architecture)
+- [x] **13.4** Storage tier table (Home/Project/Scratch with quotas, purpose) — SFA docs link to [Shared Storage Overview](/using-the-cluster/storage-overview/) and [Storage Allocation Policy](/policies/general/#storage-allocation-policy) (affects: data-protection, network-architecture)
 - [x] **13.5** Login node names (fe01, fe02, fe03) — added to [Cluster Information](/faq/cluster-information/) networking section; SFA docs link there (affects: network-architecture, infrastructure-resilience)
 - [x] **13.6** Docker/container restriction and rationale — [FAQ](/faq/faq/#can-i-use-a-containerized-workflow-such-as-docker) is authoritative source; SFA docs link there (affects: platform-security, data-protection, access-management)
-- [x] **13.7** Backup policy and data classification — SFA docs link to [Shared Storage Overview](/using-the-cluster/storage-overview/) (affects: data-protection, infrastructure-resilience, recovery-plan)
+- [x] **13.7** Data classification — SFA docs link to [Shared Storage Overview](/using-the-cluster/storage-overview/) (affects: data-protection)
 - [x] **13.8** Restricted data policy — SFA docs link to [General Policies](/policies/general/#restricted-research-data) (affects: data-protection)
 - [x] **13.9** Ephemeral data storage / cluster purpose statement — documented in [General Policies](/policies/general/#data-integrity-and-retention); SFA docs link there (affects: infrastructure-resilience, recovery-plan)
